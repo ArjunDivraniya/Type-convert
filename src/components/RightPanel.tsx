@@ -4,6 +4,7 @@ import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useDataTransformation } from '@/context/DataTransformationContext';
 import ConsolePanel from '@/components/ConsolePanel';
+import StepsPanel from '@/components/StepsPanel';
 
 interface RightPanelProps {
   speed: string;
@@ -335,7 +336,12 @@ export default function RightPanel({ speed, autoPlay }: RightPanelProps) {
       <h2 className="mb-6 text-xl font-bold text-white flex items-center gap-2">
         <span className="text-cyan-400">🎥</span> Visual Animation & Data Flow
       </h2>
-      <div className="space-y-6 min-h-96">{renderTransformationFlow()}</div>
+      <div id="animation-panel" className="space-y-6 min-h-96">{renderTransformationFlow()}</div>
+
+      {/* Mobile-only steps below animation for better flow */}
+      <div className="mt-6 block lg:hidden">
+        <StepsPanel />
+      </div>
 
       {/* Embedded Console under animation */}
       <div className="mt-6">

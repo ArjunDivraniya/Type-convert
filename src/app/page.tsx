@@ -15,10 +15,10 @@ function PageContent() {
       <header className="sticky top-0 z-10 border-b border-gray-700 bg-gray-800 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2">
-            How Data Travels: Object → String → Buffer → Network → Object
+            🎓 Coding Gita
           </h1>
           <p className="text-sm sm:text-base text-gray-400">
-            Interactive visual learning about data transformation in web communication
+            How Data Travels: Object → String → Buffer → Network → Object
           </p>
         </div>
       </header>

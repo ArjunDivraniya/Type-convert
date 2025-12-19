@@ -3,62 +3,7 @@
 import { useState } from 'react';
 import { useDataTransformation } from '@/context/DataTransformationContext';
 import CodePanel from './CodePanel';
-
-const STEPS = [
-  {
-    title: 'Step 1: Create Object',
-    code: `const user = {
-  name: "Arjun",
-  email: "arjun@gmail.com",
-  age: 21
-};`,
-    explanation: 'A JavaScript object is created in memory. Objects contain key-value pairs and cannot be sent directly over the network.',
-    keyPoint: '❌ Objects cannot be transmitted over HTTP',
-  },
-  {
-    title: 'Step 2: Object → JSON String',
-    code: `const jsonString = JSON.stringify(user);
-console.log(jsonString);
-// "{"name":"Arjun","email":"arjun@gmail.com","age":21}"`,
-    explanation: 'JSON.stringify() converts the object to a text string. JSON is language-independent and network-safe.',
-    keyPoint: '✅ JSON is platform-independent format',
-  },
-  {
-    title: 'Step 3: String → Buffer (Bytes)',
-    code: `const buffer = new TextEncoder().encode(jsonString);
-console.log(buffer);
-// Uint8Array [123, 34, 110, 97, 109, 101, ...]`,
-    explanation: 'The string is converted to bytes. Networks only understand binary data. Each character becomes one or more bytes.',
-    keyPoint: '✅ Network transmits bytes only',
-  },
-  {
-    title: 'Step 4: Network Transfer',
-    code: `// Simulated network pipeline
-fetch('/api/data', {
-  method: 'POST',
-  body: JSON.stringify(user),
-  headers: { 'Content-Type': 'application/json' }
-});`,
-    explanation: 'The bytes travel through the internet from frontend server to backend server through the network pipeline.',
-    keyPoint: '🌐 Data travels as bytes over HTTP',
-  },
-  {
-    title: 'Step 5: Buffer → String (Backend)',
-    code: `const receivedString = new TextDecoder().decode(buffer);
-console.log(receivedString);
-// "{"name":"Arjun","email":"arjun@gmail.com","age":21}"`,
-    explanation: 'The backend receives bytes and converts them back to a string using TextDecoder.',
-    keyPoint: '✅ Backend reverses encoding',
-  },
-  {
-    title: 'Step 6: String → Object',
-    code: `const receivedObject = JSON.parse(receivedString);
-console.log(receivedObject);
-// { name: "Arjun", email: "arjun@gmail.com", age: 21 }`,
-    explanation: 'JSON.parse() reconstructs the original object from the string. The backend can now work with the data as an object.',
-    keyPoint: '✅ Object restored on backend',
-  },
-];
+import { STEPS } from './stepsData';
 
 interface LeftPanelProps {
   speed: string;
@@ -77,6 +22,15 @@ export default function LeftPanel({ speed, autoPlay }: LeftPanelProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsAnimating(true);
+    
+    // On mobile, scroll to animation after a brief delay to let animation start
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setTimeout(() => {
+        const el = document.getElementById('animation-panel');
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 300);
+    }
+    
     await transformData({
       name: formData.name,
       email: formData.email,
@@ -155,8 +109,8 @@ export default function LeftPanel({ speed, autoPlay }: LeftPanelProps) {
         </form>
       </div>
 
-      {/* Steps */}
-      <div className="space-y-3">
+      {/* Steps (hidden on mobile; shown on desktop) */}
+      <div className="space-y-3 hidden lg:block">
         <h2 className="text-xl font-bold text-white flex items-center gap-2">
           <span className="text-purple-400">⚙️</span> Transformation Steps
         </h2>
